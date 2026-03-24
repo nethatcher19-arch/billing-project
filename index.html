@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Billing Software</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container" id="invoice">
+    <header class="header">
+      <div>
+        <h1>Billing Software</h1>
+        <p>Create invoices quickly with GST and print support.</p>
+      </div>
+      <button id="print-btn" class="btn btn-secondary" type="button">Print Invoice</button>
+    </header>
+
+    <section class="card">
+      <h2>Add Item</h2>
+      <form id="item-form" class="form-grid">
+        <label>
+          Item Name
+          <input type="text" id="item-name" placeholder="e.g., Web Hosting" required />
+        </label>
+        <label>
+          Quantity
+          <input type="number" id="item-qty" min="1" value="1" required />
+        </label>
+        <label>
+          Price (₹)
+          <input type="number" id="item-price" min="0" step="0.01" placeholder="0.00" required />
+        </label>
+        <button class="btn" type="submit">Add Item</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>Invoice Items</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Item</th>
+              <th>Qty</th>
+              <th>Price (₹)</th>
+              <th>Amount (₹)</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="items-body">
+            <tr class="empty-row" id="empty-row">
+              <td colspan="6">No items added yet.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="summary">
+        <label class="gst-input">
+          GST (%)
+          <input type="number" id="gst-rate" min="0" step="0.01" value="18" />
+        </label>
+        <p>Subtotal: <strong id="subtotal">₹0.00</strong></p>
+        <p>GST Amount: <strong id="gst-amount">₹0.00</strong></p>
+        <p class="grand-total">Grand Total: <strong id="grand-total">₹0.00</strong></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
